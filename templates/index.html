@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForumLite — Elite Community</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg: #05070a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --primary: #3b82f6;
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --text: #ffffff;
+            --text-dim: #94a3b8;
+            --grad: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Анимация перелива заголовка */
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        nav {
+            background: rgba(5, 7, 10, 0.7);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; gap: 10px; align-items: center; }
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: white; background: rgba(255, 255, 255, 0.05); }
+
+        .create-btn {
+            background: var(--grad);
+            color: white !important;
+            box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+            border: none;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 120px 20px 80px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -3px;
+            background: linear-gradient(-45deg, #fff, #3b82f6, #8b5cf6, #10b981);
+            background-size: 300% 300%;
+            animation: gradientFlow 8s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-dim);
+            font-size: 1.3rem;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto 100px;
+            padding: 0 20px;
+        }
+
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 35px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .category-tag {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 5px 14px;
+            border-radius: 100px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .post-title { font-size: 2rem; margin: 0 0 15px 0; font-weight: 700; }
+        .post-content { color: var(--text-dim); line-height: 1.8; font-size: 1.1rem; }
+
+        .post-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .vote-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .vote-btn:hover { background: var(--primary); border-color: var(--primary); }
+
+        /* Комментарии */
+        .comment-section { margin-top: 25px; }
+        .comment-item {
+            background: rgba(255,255,255,0.02);
+            padding: 15px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .comment-meta { font-size: 14px; margin-bottom: 5px; }
+        .comment-user { color: var(--primary); font-weight: 700; }
+        .comment-text { color: #e2e8f0; font-size: 15px; }
+
+        .comment-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 15px;
+            color: white;
+            margin: 20px 0 10px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .empty-state {
+            padding: 100px 40px;
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px dashed var(--border);
+            border-radius: 35px;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 20px;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">FORUM<span>LITE</span></div>
+    <div class="nav-links">
+        <a href="/">Global</a>
+        <a href="/?category=Technology">Tech</a>
+        <a href="/?category=News">News</a>
+        {{if .IsLogged}}
+            <a href="/?filter=created">My Posts</a>
+            <a href="/?filter=liked">Liked</a>
+        {{end}}
+        <a href="/create-post" class="create-btn">Create Post</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Думай. Развивайся.</h1>
+    <p>Это не просто форум. Это цифровая экосистема для коллективного интеллекта и дискуссий на высоком уровне.</p>
+</div>
+
+<div class="container">
+    {{range .Posts}}
+    <article class="post-card">
+        <div class="category-tag">#{{.Category}}</div>
+        <h2 class="post-title">{{.Title}}</h2>
+        <p class="post-content">{{.Content}}</p>
+
+        {{if .ImageURL}}
+            <img src="{{.ImageURL}}" style="width:100%; border-radius:20px; margin:20px 0; border:1px solid var(--border);">
+        {{end}}
+
+        <div class="post-actions">
+            <form action="/like" method="POST">
+                <input type="hidden" name="post_id" value="{{.ID}}">
+                <input type="hidden" name="type" value="1">
+                <button type="submit" class="vote-btn">👍 {{.Likes}}</button>
+            </form>
+            <form action="/like" method="POST">
+                <input type="hidden" name="post_id" value="{{.ID}}">
+                <input type="hidden" name="type" value="-1">
+                <button type="submit" class="vote-btn">👎 {{.Dislikes}}</button>
+            </form>
+        </div>
+
+        <div class="comment-section">
+            <h4 style="font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;">Discussion</h4>
+            
+            {{range .Comments}}
+                <div class="comment-item">
+                    <div class="comment-meta">
+                        <span class="comment-user">@{{.Username}}</span>
+                    </div>
+                    <div class="comment-text">{{.Content}}</div>
+                    
+                    <div style="display: flex; gap: 12px; margin-top: 10px;">
+                        <form action="/like" method="POST">
+                            <input type="hidden" name="comment_id" value="{{.ID}}">
+                            <input type="hidden" name="type" value="1">
+                            <button type="submit" style="background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:12px; font-weight:700;">▲ {{.Likes}}</button>
+                        </form>
+                        <form action="/like" method="POST">
+                            <input type="hidden" name="comment_id" value="{{.ID}}">
+                            <input type="hidden" name="type" value="-1">
+                            <button type="submit" style="background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:12px; font-weight:700;">▼ {{.Dislikes}}</button>
+                        </form>
+                    </div>
+                </div>
+            {{else}}
+                <p style="color:var(--text-dim); font-size:13px; font-style:italic;">Be the first to comment.</p>
+            {{end}}
+
+            <form action="/comment" method="POST">
+                <input type="hidden" name="post_id" value="{{.ID}}">
+                <input type="text" name="content" class="comment-input" placeholder="Add to the discussion..." required>
+                <button type="submit" style="background:var(--primary); color:white; border:none; padding:10px 20px; border-radius:10px; font-weight:600; cursor:pointer;">Reply</button>
+            </form>
+        </div>
+    </article>
+    {{else}}
+    <div class="empty-state">
+        <span class="empty-icon">✦</span>
+        <h2 style="font-weight:800;">Добро пожаловать</h2>
+        <p style="color:var(--text-dim); margin-bottom:30px;">Разработчик <br> TEAM-ABDULLA <br></p>
+        {{if not .IsLogged}}
+            <a href="/register" class="create-btn" style="padding:15px 40px; border-radius:18px; text-decoration:none; font-weight:800; display:inline-block;">Join the Elite</a>
+        {{end}}
+    </div>
+    {{end}}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Post | Forum Lite</title>
+    <style>
+        :root { --primary: #10b981; --bg: #0f172a; --card: #1e293b; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .post-card { background: var(--card); padding: 40px; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); width: 100%; max-width: 500px; border: 1px solid rgba(255,255,255,0.1); margin: 20px; }
+        h1 { font-size: 28px; margin-bottom: 30px; text-align: center; color: var(--primary); }
+        .field { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-size: 14px; color: #94a3b8; font-weight: 600; }
+        input, select, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; font-size: 16px; transition: 0.3s; }
+        textarea { resize: vertical; min-height: 150px; }
+        .publish-btn { width: 100%; padding: 14px; background: var(--primary); border: none; border-radius: 10px; color: #0f172a; font-weight: 800; cursor: pointer; font-size: 16px; text-transform: uppercase; transition: 0.3s; }
+        .back-link { display: block; text-align: center; margin-top: 20px; color: #94a3b8; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="post-card">
+        <h1>Create Post</h1>
+        <form action="/create-post" method="POST" enctype="multipart/form-data">
+            <div class="field">
+                <label>Title</label>
+                <input type="text" name="title" required>
+            </div>
+            <div class="field">
+                <label>Category</label>
+                <select name="category">
+                    <option value="Technology">Technology</option>
+                    <option value="Health">Health</option>
+                    <option value="News">News</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Image (Optional)</label>
+                <input type="file" name="image" accept="image/*">
+            </div>
+            <div class="field">
+                <label>Content</label>
+                <textarea name="content" required></textarea>
+            </div>
+            <button type="submit" class="publish-btn">Publish</button>
+        </form>
+        <a href="/" class="back-link">← Cancel</a>
+    </div>
+</body>
+</html>
